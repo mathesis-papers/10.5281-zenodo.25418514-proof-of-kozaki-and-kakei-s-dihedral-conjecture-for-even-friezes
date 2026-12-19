@@ -5,13 +5,15 @@
 We prove Kozaki and Kakei's Conjecture 13 (arXiv:2611.25785v1, §3, p. 9) by recovering adjacency from monomial counts, showing that precisely the dihedral permutations are allowable for even friezes over ℂ(X) of orders n ≥ 4 other than six. We classify every nonzero multi-ratio level for even n ≥ 6 over fields with at least 2n elements and obtain a complementary result in rank n−2.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25418515](https://doi.org/10.5281/zenodo.25418515)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25418514](https://doi.org/10.5281/zenodo.25418514)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [kozaki-kakei-2026-even-frieze-dihedral](https://mathesis-omega-research.apps.chrono-ai.fun/papers/kozaki-kakei-2026-even-frieze-dihedral?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of Kozaki and Kakei's dihedral conjecture for even friezes. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/kozaki-kakei-2026-even-frieze-dihedral?version=2
+Haobo Ma, Wenlin Zhang (2026). Proof of Kozaki and Kakei's dihedral conjecture for even friezes. Mathesis, version 2. https://doi.org/10.5281/zenodo.25418515
 
 ## Statement progress
 
