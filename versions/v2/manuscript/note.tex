@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of Kozaki and Kakei's dihedral conjecture for even friezes},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Symmetries of even friezes; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Kozaki and Kakei's dihedral conjecture\\ for even friezes}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Kozaki and Kakei's Conjecture~13 (\cite[\S3, p.~9]{KK},
+arXiv:2611.25785v1) by recovering adjacency from monomial counts,
+showing that precisely the dihedral permutations are allowable
+for even friezes over $\mathbb C(X)$ of orders $n\ge4$ other than six.
+We classify every nonzero multi-ratio level for even $n\ge6$ over
+fields with at least $2n$ elements and obtain a complementary result
+in rank $n-2$.
+\end{abstract}
+
+\section{Which permutations preserve a level?}
+
+A reordering of the columns of a frieze matrix can destroy the possibility
+of normalizing its consecutive minors. Kozaki and Kakei show that the
+dihedral group always acts in even order and report computations for
+$m=2,4,5,6$ \cite[pp.~8--9]{KK}. We prove maximality outside order six
+over their field $\mathbb C(X)$. The obstruction is already visible in
+the incidence of pairs of variables in a single polynomial.
+
+Let $K$ be a field and $n=2m\ge4$. Write $Z=(v_1,\ldots,v_n)$ for a
+two-row matrix over $K$ with $D_{ij}=\det(v_i,v_j)\ne0$ whenever $i\ne j$.
+Number the columns cyclically. The two alternating matchings of the
+cycle give products
+\[
+ U=\prod_{j=1}^m D_{2j-1,2j},\qquad V=\prod_{j=1}^m D_{2j,2j+1},
+ \qquad \operatorname{mr}(Z)=-V/U .
+\]
+Here $v_{n+1}=v_1$, so the minus sign gives exactly \cite[(25)]{KK}.
+Both products acquire the same factor under invertible row operations
+and independent nonzero column scalings. For $a\in K^\times$ let $G_a$
+consist of the permutations $\sigma\in S_n$ taking every matrix of
+multi-ratio $a$ to another such matrix by $v_i\mapsto v_{\sigma(i)}$
+in position $i$. Write $D_n$ for the rotations and reflections and
+$D_n^0$ for the subgroup preserving each alternating matching separately.
+
+\begin{theorem}\label{main}
+Let $n\ge6$ and $|K|\ge 2n$, including infinite fields. Then
+\[
+G_a=\begin{cases}
+\text{the stabilizer of }\{\{1,4\},\{2,5\},\{3,6\}\} & n=6,\ a=1,\\
+D_n & a^2=1\text{ in all other cases},\\
+D_n^0 & a^2\ne1.
+\end{cases}
+\]
+These groups have orders $48$, $2n$ and $n$, respectively.
+\end{theorem}
+
+Thus one level generally remembers even which edges belong to which
+matching. At six columns and level one it remembers the opposite pairs
+instead. We treat four columns directly in Section~\ref{frieze}.
+
+\newpage
+\section{Recovering a polynomial from its zeros}
+
+Write $F=aU+V$ on the affine columns $v_i=(1,x_i)^t$ and
+$F_\sigma=F(x_{\sigma(1)},\ldots,x_{\sigma(n)})$. The level is $F=0$.
+Every configuration under Theorem~\ref{main} admits an affine
+representative, since one can choose a point at infinity outside
+the $n$ projective columns.
+
+\begin{lemma}\label{scalar}
+Under the hypotheses of Theorem~\ref{main}, $\sigma\in G_a$ if and
+only if $F_\sigma=cF$ for some $c\in K^\times$.
+\end{lemma}
+\begin{proof}
+The affine representation proves sufficiency. For necessity put
+$t=x_n$, $u=x_{n-1}$, $v=x_1$ and write
+\[
+ A=a\prod_{j=1}^{m-1}(x_{2j}-x_{2j-1}),\qquad
+ B=\prod_{j=1}^{m-1}(x_{2j+1}-x_{2j}),\qquad
+ F=A(t-u)-B(t-v)=Ht-J .
+\]
+Thus $H=A-B$ and $J=Au-Bv$. The products $A,B$ are coprime in
+$K[x_1,\ldots,x_{n-1}]$ because their edges are distinct. A common
+prime divisor of $H,J$ would divide both $J-vH=A(u-v)$ and
+$J-uH=B(u-v)$, hence $u-v$. Yet $H$ stays nonzero when $u=v$,
+since the factor $x_2-x_1$ occurs only in $A$ even after this
+identification for $n\ge6$. Thus $H,J$ are coprime.
+
+To choose $t=J/H$ with all entries distinct, exclude the zeros of
+\[
+ L=H\prod_{i=2}^{n-2}(J-Hx_i)\prod_{1\le i<j<n}(x_j-x_i).
+\]
+Each middle factor is nonzero as a polynomial since $H$ has positive
+degree and cannot divide $J$. The two endpoints need no factors
+because the identities for $J-vH,J-uH$ already exclude collisions
+there. Write $F_\sigma=H't-J'$ by multiaffinity. At every point with
+$L\ne0$, preservation gives $H'J-J'H=0$. Consequently
+$L(H'J-J'H)$ vanishes on the entire grid $K^{n-1}$.
+
+In each variable the four factors (including the two products) have
+degrees at most $1,(n-3)+1,n-2,2$, respectively. Indeed $H,J,H',J'$
+are multiaffine and only one middle factor can be quadratic in a given
+variable. The sum is $2n-1<|K|$. Successive applications of the
+univariate root bound force the polynomial to vanish identically.
+Since $L\ne0$, coprimality yields $H'=cH,\ J'=cJ$ for a polynomial
+$c$. Both $F$ and $F_\sigma$ are nonzero of total degree $m$, so $c$
+is a nonzero constant.
+\end{proof}
+
+\paragraph{Dihedral permutations.}
+A rotation preserves the cyclic orientations, and a reflection reverses
+every edge, multiplying both products by $(-1)^m$. Keeping the two
+matchings fixes the ratio and exchanging them inverts it. The two
+products are linearly independent by their distinct factorizations,
+so by Lemma~\ref{scalar} an exchange preserves the level exactly when
+$a^2=1$. A one-step rotation exchanges the matchings, giving index two.
+
+\newpage
+\section{Recognizing pairs of columns}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For $i\ne j$ let $N_{ij}$ count the monomials with nonzero coefficient
+in $F$ containing both $x_i$ and $x_j$. Lemma~\ref{scalar} makes these
+counts invariant under $G_a$.
+
+Each matching contributes $2^m$ distinct monomials by choosing one
+endpoint of each edge. A choice common to both matchings alternates
+around the cycle. Thus the only common monomials are the products
+of all odd and all even variables, with coefficients $a(-1)^m+1$
+and $a+(-1)^m$, respectively. Set $\delta=2$ if $a=(-1)^{m+1}$
+in $K$, and $\delta=1$ otherwise. Then
+\[
+ N_{ij}=
+ \begin{cases}
+ 2^{m-2} &\text{for adjacent vertices},\\
+ 2^{m-1} &\text{for nonadjacent vertices of opposite parity},\\
+ 2^{m-1}-\delta &\text{for vertices of the same parity}.
+ \end{cases}
+\]
+Indeed a pair contributes zero choices within a matching if it is an
+edge and $2^{m-2}$ otherwise. For a same-parity pair exactly one
+common monomial is counted twice. After addition it contributes
+zero or one according as its coefficient vanishes or survives.
+
+For $m\ge4$ we have $2^{m-1}-2>2^{m-2}$. The same strict separation
+holds between the third and first counts when $m=3$ and $a\ne1$,
+since then $\delta=1$. Thus the minimum count identifies the cycle.
+An automorphism is determined by the image of the first vertex and
+a choice of its neighbor for the second, giving precisely $D_n$.
+The matching test in Section~2 now applies.
+
+For $m=3$ and $a=1$ the counts are $2,4,2$. Their maximum identifies
+the three opposite pairs. Conversely, writing $r(s,t)=(1,s+t,st)$,
+expansion along the first column gives
+\[
+ F=-\det\begin{pmatrix}
+ r(x_1,x_4)\\ r(x_2,x_5)\\ r(x_3,x_6)
+ \end{pmatrix}.
+\]
+Swaps within pairs fix the rows and permutations of pairs change
+at most the sign. Hence all $2^3\cdot3!=48$ choices work.
+\end{proof}
+
+\paragraph{Six points in the literature.}
+Over $\mathbb C$ this determinant appears in Atkinson
+\cite[Prop.~4.1, (15), p.~8]{A} as the condition for an involution
+exchanging the three pairs. See also Bobenko and Hoffmann
+\cite[Prop.~2.1, p.~3]{BH} for cyclic points on a circle.
+Affolter, George and Ramassamy \cite[Lemma~4.2, p.~21]{AGR}
+give the inclusion used in \cite[Prop.~11]{KK}. Their cyclic ratio
+$U/V$ equals $-1$ on our level one.
+
+The converse over $\mathbb C$ can also be deduced from the fifteen
+Keel--Vermeire divisors permuted by $S_6$ \cite[pp.~1, 4--5]{BM}.
+Indeed, (1) and Table~2 there give $z_{24}z_{56}-z_{46}=0$ for
+$(14)(25)(36)$. Clearing nonzero factors gives
+$D_{13}D_{24}D_{56}-D_{15}D_{23}D_{46}=0$.
+Substitute $D_{13}D_{24}=D_{12}D_{34}+D_{14}D_{23}$ and
+$D_{15}D_{46}=D_{14}D_{56}+D_{16}D_{45}$ to obtain $U+V=0$.
+The orbit therefore has size fifteen, giving stabilizer order $720/15$.
+
+\newpage
+\section{Even friezes and complementary minors}\label{frieze}
+
+In Kozaki and Kakei's $\widehat{\widehat M}_n$ the first three
+columns are $(0,-1)^t,(1,0)^t,(1,1)^t$ and
+$D_{i,i+1}=D_{1n}=1$ for $1\le i<n$ \cite[(15)--(16)]{KK}.
+Call a permutation allowable if every such matrix after reordering
+has a unique equivalent representative of this form. Equivalence
+allows invertible row operations and nonzero column scalings.
+We count permutations of labels even when they induce identical maps.
+
+\begin{corollary}\label{kk}
+For $n\ge6$ and $|K|\ge 2n$, the allowable group is $D_n$ except
+at six, where it preserves the three opposite pairs and has order $48$.
+For $n=4$ over any field it is $D_4$ except in characteristics two
+and three, where it is $S_4$, vacuously in characteristic two.
+In particular over $\mathbb C(X)$ this proves Kozaki and Kakei's
+Conjecture~13 for all $m\ge2$, $m\ne3$.
+\end{corollary}
+\begin{proof}
+The normal form exists exactly when $U+V=0$, as in
+\cite[Theorem~7(ii)]{KK}. Compare the lift criterion in
+\cite[Lemma~2.6, p.~7]{MG}. Indeed the first three projective
+points determine a unique projectivity to the prescribed triple
+(the first two fix a basis up to scaling and the third fixes the
+ratio of scales). Scale those columns as prescribed and each next
+one uniquely to make its preceding minor one. The equation now
+says $D_{1n}=1$. A common scalar in the projectivity's matrix
+has no effect. Since reordering respects equivalence, allowability
+is precisely membership in $G_1$.
+
+At four columns the last column must be $(1,2)^t$, by the two
+minor conditions. In characteristic two it coincides with column
+two. Otherwise the four points in slope coordinates are
+$\infty,0,1,2$. Thus a permutation works exactly when a projectivity
+realizes the corresponding reordering.
+In characteristic three these are the four points over the prime
+field, so every reordering is realized by the projectivity matching
+its first three points. Otherwise the dihedral subgroup of order
+eight acts by the cyclic product formula, but swapping columns
+two and three sends the last
+normalized slope to $1-2=-1\ne2$. Since the index is three the
+subgroup is maximal. This also recovers the harmonic case of
+\cite[Theorem~1.1(i),(iii), p.~2]{NF}.
+\end{proof}
+
+For the higher-rank direction of \cite[Remark~15, pp.~10--11]{KK},
+call a full-rank matrix cyclically normalized if each maximal minor
+on a cyclic interval of columns, taken in increasing index order,
+equals one. Require all maximal minors to be nonzero.
+
+\begin{corollary}\label{dual}
+For $(n-2)\times n$ matrices with $n\ge6$ even and $|K|\ge 2n$,
+the permutations taking every cyclically normalized matrix to
+one equivalent to a cyclically normalized matrix form exactly $G_1$.
+\end{corollary}
+\begin{proof}
+Take a two-row matrix whose rows span the kernel of the given matrix
+$W$. This correspondence on row spaces is involutive, commutes with
+permutations and inverts diagonal scalings. Its minors satisfy
+\[
+ D_{ij}=c(-1)^{i+j}\det W_{\{1,\ldots,n\}\setminus\{i,j\}}
+ \qquad (i<j)
+\]
+with a single nonzero constant $c$. Indeed, stack below $W$ the two
+coordinate rows $e_i^t,e_j^t$. Expansion in these rows gives the
+signed complementary minor up to a fixed sign. The same determinant
+is a nonzero alternating form on the two-dimensional quotient by
+the row space of $W$. Restriction of rows to the kernel identifies
+this quotient with $(\ker W)^*$, where
+the form is a scalar multiple of the two-row determinant.
+
+The complements of the cyclic intervals are precisely the edges,
+all of odd index sum since $n$ is even. Thus equality of all the
+interval minors corresponds to equality of all the sorted edge minors.
+A row scaling sets their common nonzero value to one. In rank two
+the resulting condition up to equivalence is $U+V=0$. Necessity
+follows by substitution and sufficiency by Corollary~\ref{kk}'s
+normalization argument. The correspondence transfers the stabilizer.
+\end{proof}
+
+\paragraph{Formal scope.}
+The Lean \href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/Geometry/KozakiKakeiMatching.lean}{definitions}
+use $\mathbb C(X)$ and zero-based indices.
+In the \href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/Geometry/KozakiKakeiConjecture13.lean}{theorem file},
+\texttt{allowable\_iff\_preservesLevel} identifies allowability
+with level-one preservation for $m\ge2$, and
+\texttt{conjecture\_13} proves the dihedral classification for
+$m\ge2$, $m\ne3$. The other fields and levels, the six-column
+classification and Corollary~\ref{dual} have written proofs here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AGR} N.~C. Affolter, T. George and S. Ramassamy,
+\emph{Integrable dynamics in projective geometry via dimers and triple crossing diagram maps on the cylinder},
+\href{https://doi.org/10.3842/SIGMA.2025.040}{SIGMA 21 (2025), 040}.
+\bibitem{A} J. Atkinson,
+\emph{On the lattice-geometry and birational group of the six-point multi-ratio equation},
+\href{https://arxiv.org/pdf/1407.5468v2}{arXiv:1407.5468v2} (2014).
+\bibitem{BM} M. Bernal Guill\'en and D. Maclagan,
+\emph{A presentation for the Cox ring of $\overline M_{0,6}$},
+\href{https://arxiv.org/pdf/1712.08193v1}{arXiv:1712.08193v1} (2017).
+\bibitem{BH} A.~I. Bobenko and T. Hoffmann,
+\emph{Conformally symmetric circle packings. A generalization of Doyle spirals},
+\href{https://arxiv.org/pdf/math/0005245v1}{arXiv:math/0005245v1} (2000).
+\bibitem{KK} Y. Kozaki and S. Kakei,
+\emph{Coxeter group symmetries of frieze patterns},
+\href{https://arxiv.org/pdf/2611.25785v1}{arXiv:2611.25785v1} (2026).
+\bibitem{MG} S. Morier-Genoud,
+\emph{Counting Coxeter's friezes over a finite field via moduli spaces},
+\href{https://arxiv.org/pdf/1907.12790v2}{arXiv:1907.12790v2} (2020).
+\bibitem{NF} P. Nyadjo Fonga,
+\emph{On groups of linear fractional transformations stabilizing finite sets of four elements},
+\href{https://arxiv.org/pdf/2506.00729v2}{arXiv:2506.00729v2} (2025).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 70963,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "d7a7d9710e0014eda81013d61222b460b583bcd371f729fc65ae9cd959cb78f1",
+      "sha256": "d7a7d9710e0014eda81013d61222b460b583bcd371f729fc65ae9cd959cb78f1"
+    },
+    "source": {
+      "bytes": 6802,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "bbec300e409b71d179c1dfb912e8e237810a0d0cedd024d8c2dee6b30aaf3ac9",
+      "sha256": "bbec300e409b71d179c1dfb912e8e237810a0d0cedd024d8c2dee6b30aaf3ac9"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove Kozaki and Kakei's Conjecture 13 (arXiv:2611.25785v1, §3, p. 9) by recovering adjacency from monomial counts, showing that precisely the dihedral permutations are allowable for even friezes over ℂ(X) of orders n ≥ 4 other than six. We classify every nonzero multi-ratio level for even n ≥ 6 over fields with at least 2n elements and obtain a complementary result in rank n−2.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "8966ca5362ce5b03a16fa74689bb21c4de43cfd0",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/Geometry/KozakiKakeiConjecture13.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 70963,
+      "sha256": "d7a7d9710e0014eda81013d61222b460b583bcd371f729fc65ae9cd959cb78f1",
+      "url": "/api/v1/collected-papers/kozaki-kakei-2026-even-frieze-dihedral/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T13:30:46.229069282Z",
+    "record": "kozaki-kakei-2026-even-frieze-dihedral",
+    "repository_name": "10.5281-zenodo.25418514-proof-of-kozaki-and-kakei-s-dihedral-conjecture-for-even-friezes",
+    "source": {
+      "bytes": 6802,
+      "sha256": "bbec300e409b71d179c1dfb912e8e237810a0d0cedd024d8c2dee6b30aaf3ac9",
+      "url": "/api/v1/collected-papers/kozaki-kakei-2026-even-frieze-dihedral/files/source?version=2"
+    },
+    "title": "Proof of Kozaki and Kakei's dihedral conjecture for even friezes",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T13:30:46.229069282Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "kozaki-kakei-2026-even-frieze-dihedral"
+  }
+}
